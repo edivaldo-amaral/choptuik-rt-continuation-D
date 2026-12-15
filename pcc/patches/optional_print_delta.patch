@@ -1,0 +1,23 @@
+diff --git a/src/NewtonSolver.cpp b/src/NewtonSolver.cpp
+index 088051c..2d0c2cf 100644
+--- a/src/NewtonSolver.cpp
++++ b/src/NewtonSolver.cpp
+@@ -355,12 +355,17 @@ json NewtonSolver::run(json* benchmark_result)
+                 mismatch_increase_count = 0;
+             }
+             
++            std::cout.precision(16);
++            std::cout << "Delta before step " << its+1 << ": " << in0[2*Nnewton/3+2] << std::endl;
+             for (size_t i=0; i<Nnewton; ++i) in0[i] += fac * dx[i];
++            std::cout << "Delta after step " << its+1 << ": " << in0[2*Nnewton/3+2]
++                      << "  (fac = " << fac << ")" << std::endl;
++            std::cout.precision(6);
+ 
+             if (benchmark)
+             {
+                 newtonTimeEnd = std::chrono::high_resolution_clock::now();
+-                (*benchmark_result)["NewtonStep_"+std::to_string(its+1)] = 
++                (*benchmark_result)["NewtonStep_"+std::to_string(its+1)] =
+                     static_cast<double>((newtonTimeEnd - newtonTimeStart).count()) / 1e9;
+             }
+         }

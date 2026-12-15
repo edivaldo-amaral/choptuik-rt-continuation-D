@@ -1,0 +1,22 @@
+diff --git a/src/ShootingSolver.cpp b/src/ShootingSolver.cpp
+index db32d07..6006fff 100644
+--- a/src/ShootingSolver.cpp
++++ b/src/ShootingSolver.cpp
+@@ -82,7 +82,7 @@ void ShootingSolver::integrateToMatchPoint(
+             }
+ 
+             // Optional diagnostics every ~DebugNx steps and at the last point
+-            if (config->Debug && (i%config->DebugNx==0 || i==endIdx-1) && fieldVals)
++            if (config && config->Debug && (i%config->DebugNx==0 || i==endIdx-1) && fieldVals)
+             {
+                 // Convert current spectral state → fields at xGrid[i]
+                 initGen.StateVectorToFields(Y1, U, V, f, A, dUdt, dVdt, dFdt, xGrid[i]); 
+@@ -125,7 +125,7 @@ void ShootingSolver::integrateToMatchPoint(
+             }
+ 
+             // Optional diagnostics every ~DebugNx steps and at the bounds
+-            if (config->Debug && (i%config->DebugNx==0 || i==endIdx+1 || i==startIdx) && fieldVals)
++            if (config && config->Debug && (i%config->DebugNx==0 || i==endIdx+1 || i==startIdx) && fieldVals)
+             {
+                 initGen.StateVectorToFields(Y1, U, V, f, A, dUdt, dVdt, dFdt, xGrid[i]); 
+                 
